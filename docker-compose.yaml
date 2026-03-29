@@ -11,9 +11,9 @@ services:
       - /etc/timezone:/etc/timezone:ro    # 挂载时区名称（可选）
     environment:
       # 草稿下载URL
-      - DRAFT_URL=http://127.0.0.1/openapi/capcut-mate/v1/get_draft
+      - DRAFT_URL=http://127.0.0.1:${WEB_PORT:-18080}/openapi/capcut-mate/v1/get_draft
       # 用于将容器内部的文件路径转成URL，本质是将/app/替换成DOWNLOAD_URL得到下载路径
-      - DOWNLOAD_URL=http://127.0.0.1/
+      - DOWNLOAD_URL=http://127.0.0.1:${WEB_PORT:-18080}/
       # 草稿提示URL
       - TIP_URL=https://docs.jcaigc.cn
       # 文件下载大小限制（字节），默认200MB（209715200）
@@ -32,7 +32,7 @@ services:
     image: gogoshine/linux:latest
     platform: linux/amd64
     ports:
-      - "80:80"
+      - "${WEB_PORT:-18080}:80"
     volumes:
       - ./output:/app/www/output
     networks:
